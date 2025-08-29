@@ -128,7 +128,7 @@ SIMPLE_JWT = {
 }
 
 # CORS Settings
-CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:3000').split(',')
+CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:3000,https://coast-sentinel.preview.emergentagent.com').split(',')
 CORS_ALLOW_CREDENTIALS = True
 
 # Custom user model
