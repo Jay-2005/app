@@ -54,6 +54,29 @@ const Navbar = () => {
             {navItems.map((item) => (
               <NavLink key={item.href} {...item} />
             ))}
+            
+            {user ? (
+              <Button
+                onClick={logout}
+                variant="ghost"
+                className="flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-900"
+              >
+                <LogOut size={18} />
+                <span className="hidden sm:inline">Logout</span>
+              </Button>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <Button asChild variant="ghost" className="text-emerald-700 hover:bg-emerald-100">
+                  <Link to="/login">
+                    <LogIn size={18} className="mr-2" />
+                    Login
+                  </Link>
+                </Button>
+                <Button asChild className="bg-emerald-600 hover:bg-emerald-700">
+                  <Link to="/register">Sign Up</Link>
+                </Button>
+              </div>
+            )}
           </div>
 
           {/* Mobile Navigation */}
