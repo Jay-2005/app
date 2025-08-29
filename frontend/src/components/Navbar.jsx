@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { Menu, TreePine, Shield, MapPin, Trophy, User, AlertTriangle } from "lucide-react";
+import { Menu, TreePine, Shield, MapPin, Trophy, User, AlertTriangle, LogOut, LogIn } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const location = useLocation();
