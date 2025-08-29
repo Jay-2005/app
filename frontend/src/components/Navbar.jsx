@@ -91,6 +91,34 @@ const Navbar = () => {
                 {navItems.map((item) => (
                   <NavLink key={item.href} {...item} mobile />
                 ))}
+                
+                {user ? (
+                  <Button
+                    onClick={() => {
+                      logout();
+                      setIsOpen(false);
+                    }}
+                    variant="ghost"
+                    className="w-full flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 hover:bg-emerald-100 text-emerald-700 hover:text-emerald-900 justify-start"
+                  >
+                    <LogOut size={18} />
+                    <span>Logout</span>
+                  </Button>
+                ) : (
+                  <div className="flex flex-col space-y-2">
+                    <Button asChild variant="ghost" className="w-full justify-start text-emerald-700 hover:bg-emerald-100">
+                      <Link to="/login" onClick={() => setIsOpen(false)}>
+                        <LogIn size={18} className="mr-2" />
+                        Login
+                      </Link>
+                    </Button>
+                    <Button asChild className="w-full bg-emerald-600 hover:bg-emerald-700">
+                      <Link to="/register" onClick={() => setIsOpen(false)}>
+                        Sign Up
+                      </Link>
+                    </Button>
+                  </div>
+                )}
               </div>
             </SheetContent>
           </Sheet>
