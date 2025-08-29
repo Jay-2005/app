@@ -8,15 +8,21 @@ import { useAuth } from "../context/AuthContext";
 const Navbar = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logout } = useAuth();
 
-  const navItems = [
+  const publicNavItems = [
     { href: "/", label: "Home", icon: TreePine },
-    { href: "/report", label: "Report Incident", icon: AlertTriangle },
+  ];
+
+  const authenticatedNavItems = [
     { href: "/dashboard", label: "Dashboard", icon: MapPin },
+    { href: "/report", label: "Report Incident", icon: AlertTriangle },
     { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
-    { href: "/authority", label: "Authority", icon: Shield },
+    ...(user?.user_type === 'authority' ? [{ href: "/authority", label: "Authority", icon: Shield }] : []),
     { href: "/profile", label: "Profile", icon: User },
   ];
+
+  const navItems = user ? authenticatedNavItems : publicNavItems;
 
   const NavLink = ({ href, label, icon: Icon, mobile = false }) => (
     <Link
