@@ -1,0 +1,73 @@
+import React, { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "./ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { Menu, TreePine, Shield, MapPin, Trophy, User, AlertTriangle } from "lucide-react";
+
+const Navbar = () => {
+  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navItems = [
+    { href: "/", label: "Home", icon: TreePine },
+    { href: "/report", label: "Report Incident", icon: AlertTriangle },
+    { href: "/dashboard", label: "Dashboard", icon: MapPin },
+    { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { href: "/authority", label: "Authority", icon: Shield },
+    { href: "/profile", label: "Profile", icon: User },
+  ];
+
+  const NavLink = ({ href, label, icon: Icon, mobile = false }) => (
+    <Link
+      to={href}
+      className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-200 hover:bg-emerald-100 ${
+        location.pathname === href 
+          ? "bg-emerald-600 text-white hover:bg-emerald-700" 
+          : "text-emerald-700 hover:text-emerald-900"
+      } ${mobile ? "w-full" : ""}`}
+      onClick={() => mobile && setIsOpen(false)}
+    >
+      <Icon size={18} />
+      <span className={mobile ? "text-base" : "hidden sm:inline"}>{label}</span>
+    </Link>
+  );
+
+  return (
+    <nav className="bg-white/80 backdrop-blur-md shadow-sm border-b border-emerald-100 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link to="/" className="flex items-center space-x-2 text-emerald-800 font-bold text-xl">
+            <TreePine className="h-8 w-8 text-emerald-600" />
+            <span className="hidden sm:inline">Mangrove Watch</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navItems.map((item) => (
+              <NavLink key={item.href} {...item} />
+            ))}
+          </div>
+
+          {/* Mobile Navigation */}
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden text-emerald-700">
+                <Menu size={24} />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <div className="flex flex-col space-y-4 mt-8">
+                {navItems.map((item) => (
+                  <NavLink key={item.href} {...item} mobile />
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
